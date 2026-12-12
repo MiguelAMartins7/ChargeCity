@@ -1,13 +1,25 @@
-# ChargeCity — Estudo de recarga elétrica
+# ChargeCity — Simulação de recarga elétrica
 
-Exercício acadêmico em C# e .NET 10 sobre programação orientada a objetos. O código preservado contém uma classe de sessão de carregamento com dados do motorista, capacidade da bateria, porcentagem atual e potência do carregador, além de uma tentativa de calcular a energia faltante.
+Exercício acadêmico em C# e .NET 10 para praticar programação orientada a objetos e cálculos de uma sessão de recarga de veículo elétrico.
 
-## Estrutura
+## Funcionalidades
 
-- `Projeto 2.slnx`: solução.
-- `Projeto 2/Projeto 2.csproj`: configuração do projeto.
-- `Projeto 2/SessaoCarregamento.cs`: classe de domínio.
+- Modelagem de uma sessão de recarga.
+- Cálculo da energia necessária para atingir 100% da bateria.
+- Estimativa idealizada do tempo de recarga em potência constante.
+- Validação de capacidade, porcentagem e potência.
+- Demonstração por console com valores fictícios.
 
-## Estado (uso interno)
+## Executar
 
-Exercício parcial, com problemas de sintaxe e sem ponto de entrada identificado. Recuperar o restante do projeto, corrigir e testar antes de apresentá-lo como aplicação funcional.
+Com o SDK .NET 10 instalado, abra a solução no Visual Studio ou execute na raiz:
+
+```sh
+dotnet run --project "Projeto 2/Projeto 2.csproj"
+```
+
+O exemplo usa bateria de 60 kWh, carga inicial de 40% e potência de 7,2 kW. Resultado esperado: 36 kWh e 5 horas.
+
+## Estado
+
+O código original parcial foi preservado na branch `backup-original`. A sintaxe da classe foi corrigida e uma demonstração por console foi acrescentada durante a recuperação do projeto. O código ainda precisa de compilação e teste local. Não é um sistema completo de gerenciamento de recargas e não foi projetado para estimar recargas reais com precisão.
