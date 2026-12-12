@@ -34,4 +34,4 @@ Execute na raiz do repositório:
 dotnet run --project ChargeCity.Web --urls http://localhost:5080
 ```
 
-Abra http://localhost:5080. Caso de referência: 60 kWh, 40% a 100%, 7,2 kW, R$ 0,90/kWh → 36 kWh, 5 horas e R$ 32,40. A versão web ainda aguarda compilação e teste manual; a confirmação anterior se refere ao console.
+Abra http://localhost:5080. Caso de referência: 60 kWh, 40% a 100%, 7,2 kW, R$ 0,90/kWh → 36 kWh, 5 horas e R$ 32,40. Em 12/12/2026, o autor confirmou que a versão web compilou e funcionou localmente. A execução do console também foi confirmada. Não foram documentados testes automatizados ou testes exaustivos de entradas inválidas.
