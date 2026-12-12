@@ -1,0 +1,53 @@
+@model ChargeCity.Web.Models.SimulatorView
+@using System.Globalization
+@{
+    Layout = null;
+    var br = CultureInfo.GetCultureInfo("pt-BR");
+    var inv = CultureInfo.InvariantCulture;
+}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChargeCity | Simulador de recarga</title>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" defer></script>
+</head>
+<body>
+<main>
+<header><span class="eyebrow">⚡ MOBILIDADE ELÉTRICA</span><h1>ChargeCity<span>.</span></h1><p>Planeje uma sessão de recarga em poucos segundos.</p></header>
+<div class="layout">
+<section class="panel">
+<h2>Configuração da recarga</h2>
+<form method="get" action="/">
+<div class="fields">
+<label>Capacidade da bateria (kWh)<input name="capacity" type="number" min="0.1" max="1000" step="any" required value="@Model.Capacity"></label>
+<label>Potência do carregador (kW)<input name="power" type="number" min="0.1" max="1000" step="any" required value="@Model.Power"></label>
+<label>Carga atual (%)<input id="current" name="current" type="number" min="0" max="100" step="any" required value="@Model.Current"></label>
+<label>Carga desejada (%)<input id="target" name="target" type="number" min="0" max="100" step="any" required value="@Model.Target"></label>
+<label class="wide">Tarifa de energia (R$/kWh)<input name="tariff" type="number" min="0" max="100" step="any" required value="@Model.Tariff"></label>
+</div>
+<button type="submit">Calcular recarga →</button>
+</form>
+@if (Model.Error is not null) { <p class="error" role="alert">@Model.Error</p> }
+</section>
+<section class="panel results" aria-live="polite">
+<h2>Estimativa da sessão</h2>
+@if (Model.Result is { } r)
+{
+<p class="muted">Bateria: @r.Current.ToString("0.#", br)% → @r.Target.ToString("0.#", br)%</p>
+<div class="battery" role="img" aria-label="Carga atual e carga desejada"><div class="existing" style="width:@(r.Current.ToString(inv))%"></div><div class="added" style="width:@((r.Target-r.Current).ToString(inv))%"></div></div>
+<div class="legend">● Carga atual &nbsp; <span>● Energia a adicionar</span></div>
+<div class="metric"><small>Energia necessária</small><strong>@r.Energy.ToString("N2", br) <span>kWh</span></strong></div>
+<div class="metric"><small>Tempo estimado</small><strong>@r.Hours.ToString("N2", br) <span>h</span></strong></div>
+<div class="metric"><small>Custo estimado</small><strong>R$ @r.Cost.ToString("N2", br)</strong></div>
+}
+else { <p>Informe valores válidos para calcular a estimativa.</p> }
+<p class="note">Modelo idealizado de potência constante. Não considera perdas, taxas adicionais ou redução de potência ao fim da carga.</p>
+</section>
+</div>
+<footer>Projeto acadêmico • C# / ASP.NET Core MVC • Demonstração local</footer>
+</main>
+</body>
+</html>
