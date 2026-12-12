@@ -22,4 +22,4 @@ O exemplo usa bateria de 60 kWh, carga inicial de 40% e potência de 7,2 kW. Res
 
 ## Estado
 
-O código original parcial foi preservado na branch `backup-original`. A sintaxe da classe foi corrigida e uma demonstração por console foi acrescentada durante a recuperação do projeto. O código ainda precisa de compilação e teste local. Não é um sistema completo de gerenciamento de recargas e não foi projetado para estimar recargas reais com precisão.
+O código original parcial foi preservado na branch `backup-original`. A sintaxe da classe foi corrigida e uma demonstração por console foi acrescentada durante a recuperação do projeto. Em 12/12/2026, o autor confirmou a compilação e execução local com o SDK .NET 11.0.100, obtendo os resultados esperados de 36 kWh e 5 horas. Os demais cenários e entradas inválidas ainda não foram testados manualmente. Não é um sistema completo de gerenciamento de recargas e não foi projetado para estimar recargas reais com precisão.
